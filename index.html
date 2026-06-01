@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Claim Climbers – Honest Support for Your VA Claim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-900: #00243e;
+      --blue-800: #1e467d;
+      --blue-500: #3c8cfa;
+      --blue-50:  #ebf3fe;
+      --green:    #29bd49;
+      --green-400:#4dc867;
+      --yellow:   #eeb626;
+      --red:      #d54351;
+      --grey-300: #b5b5b8;
+      --grey-200: #e3e3e3;
+      --grey-100: #ebebeb;
+      --white:    #fcfcfc;
+      --card-bg:  rgba(0,36,62,0.8);
+      --card-border: #2f5374;
+      --inner-border: #1e467d;
+      --font-body: 'Libre Franklin', sans-serif;
+      --font-head: 'Barlow Condensed', sans-serif;
+    }
+
+    html, body {
+      background: var(--blue-900);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Layout wrapper ── */
+    .page { max-width: 393px; margin: 0 auto; position: relative; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 741px;
+      padding: 0 20px 48px;
+    }
+    .hero__bg {
+      position: absolute; inset: 0;
+      background: url('https://www.figma.com/api/mcp/asset/5d3c1682-ee4a-4d19-87fa-808196909277') center/cover no-repeat;
+    }
+    .hero__overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,36,62,0.65);
+    }
+    .hero__wave {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 136px;
+      background: url('https://www.figma.com/api/mcp/asset/ad0182ca-f28a-44f6-8714-40b0da497cfb') center/cover no-repeat;
+    }
+    .hero__content { position: relative; z-index: 2; }
+
+    /* Nav */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 58px 0 24px;
+    }
+    .nav__logo { height: 45px; width: auto; }
+    .btn-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      background: var(--blue-500); color: var(--white);
+      font-family: var(--font-body); font-weight: 600; font-size: 14px; line-height: 20px;
+      border: none; cursor: pointer;
+      padding: 8px 12px; border-radius: 100px;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.05);
+      text-decoration: none; white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .btn-pill:hover { opacity: 0.88; }
+    .btn-pill--lg {
+      font-size: 16px; line-height: 24px;
+      padding: 10px 16px; height: 44px;
+    }
+    .btn-pill--outline {
+      background: var(--white); color: #0d0d0d;
+      border: 1px solid #d6d6d6;
+    }
+    .btn-pill--outline:hover { opacity: 0.9; }
+    .btn-pill--full { width: 100%; }
+
+    /* Hero body */
+    .hero__body { display: flex; flex-direction: column; gap: 36px; }
+
+    .hero__headline {
+      font-family: var(--font-head); font-size: 60px; font-weight: 800;
+      line-height: 1.2; letter-spacing: -1.2px;
+      color: var(--white);
+    }
+    .hero__sub {
+      font-size: 16px; line-height: 24px; color: rgba(250,250,250,0.96);
+      margin-top: 12px;
+    }
+
+    /* Bullet list */
+    .check-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .check-item { display: flex; gap: 8px; align-items: flex-start; }
+    .check-icon {
+      flex-shrink: 0; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .check-icon svg { width: 10px; height: 10px; fill: #fff; }
+    .check-item span {
+      font-weight: 600; font-size: 16px; line-height: 24px; color: #fff;
+    }
+
+    /* Stats grid */
+    .stats { display: flex; flex-direction: column; gap: 12px; }
+    .stats-label {
+      font-weight: 700; font-size: 14px; line-height: 20px; color: var(--grey-300);
+    }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+    .stat-num {
+      font-family: var(--font-head); font-size: 36px; font-weight: 800;
+      letter-spacing: -0.72px; color: #f9f9fb; line-height: 44px;
+    }
+    .stat-desc { font-size: 12px; line-height: 18px; color: var(--grey-300); }
+    .stat-desc-inline { display: flex; align-items: center; gap: 4px; }
+    .star-badge { width: 12px; height: 12px; }
+
+    /* Trust logos */
+    .trust-bar {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; flex-wrap: wrap;
+      padding: 24px 20px;
+      mix-blend-mode: normal;
+    }
+    .trust-bar img { height: 40px; width: auto; object-fit: contain; filter: brightness(1.2); }
+
+    /* ── SECTION base ── */
+    .section {
+      padding: 48px 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 24px;
+    }
+    .section-title {
+      font-family: var(--font-head); font-size: 36px; font-weight: 800;
+      letter-spacing: -0.72px; line-height: 44px; text-align: center; color: var(--white);
+    }
+    .section-subtitle {
+      font-size: 16px; line-height: 24px; color: #fff; text-align: center;
+      max-width: 335px;
+    }
+
+    /* ── COMPARISON TABLE ── */
+    .compare-wrapper { width: 100%; }
+    .compare-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-head); font-size: 24px; font-weight: 700; line-height: 32px;
+      padding-bottom: 4px;
+    }
+    .compare-header .ours { color: var(--blue-500); }
+    .compare-header .theirs { color: #fafafa; }
+    .compare-row {
+      border-bottom: 1px solid rgba(60,140,250,0.16);
+      padding: 12px 0;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row-label {
+      font-weight: 600; font-size: 12px; letter-spacing: 0.12px;
+      text-transform: uppercase; color: var(--grey-300); line-height: 20px;
+    }
+    .compare-vals {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 14px; line-height: 20px;
+    }
+    .val-good  { color: var(--green-400); font-weight: 600; }
+    .val-bad   { color: var(--red); }
+    .val-white { color: #fff; }
+    .icon-circle {
+      width: 24px; height: 24px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-circle--green { background: var(--green); }
+    .icon-circle--red   { background: var(--red); }
+    .icon-circle svg { width: 14px; height: 14px; fill: #fff; }
+
+    /* ── HOW IT WORKS steps ── */
+    .steps { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .step-card {
+      background: var(--blue-900); border: 1px solid var(--inner-border);
+      border-radius: 12px; padding: 22px 21px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .step-num-row {
+      display: flex; gap: 12px; align-items: center;
+      font-family: var(--font-head); white-space: nowrap;
+    }
+    .step-num {
+      font-size: 36px; font-weight: 800; letter-spacing: -0.72px;
+      line-height: 44px; color: var(--blue-500);
+    }
+    .step-name { font-size: 30px; font-weight: 700; line-height: 38px; color: #fff; }
+    .step-desc { font-size: 16px; line-height: 24px; color: var(--grey-200); }
+
+    /* ── FEATURES ── */
+    .features { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+    .feature-item {
+      display: flex; gap: 8px; align-items: flex-start;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(60,140,250,0.16);
+    }
+    .feature-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .feature-icon {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px;
+      background: var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-icon svg { width: 18px; height: 18px; fill: #fff; }
+    .feature-text { flex: 1; min-width: 0; }
+    .feature-title {
+      font-family: var(--font-head); font-size: 24px; font-weight: 700;
+      line-height: 32px; color: #f9f9fb;
+    }
+    .feature-desc { font-size: 16px; line-height: 24px; color: var(--grey-200); margin-top: 8px; }
+
+    /* ── SLIDER base ── */
+    .slider-section { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; padding: 48px 0; }
+    .slider-title {
+      font-family: var(--font-head); font-size: 30px; font-weight: 700;
+      line-height: 38px; color: var(--white); text-align: center;
+      padding: 0 24px;
+    }
+    .slider-viewport { width: 100%; overflow: hidden; }
+    .slider-track {
+      display: flex; transition: transform 0.35s ease;
+      will-change: transform;
+    }
+    .slider-slide {
+      flex: 0 0 100%; width: 100%;
+      padding: 0 24px;
+    }
+
+    /* Condition card */
+    .condition-card {
+      background: var(--blue-900); border: 1px solid var(--inner-border);
+      border-radius: 12px; padding: 24px 23px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .condition-header { display: flex; align-items: center; gap: 12px; }
+    .cond-check {
+      flex-shrink: 0; background: var(--green); border-radius: 50%;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cond-check svg { width: 16px; height: 16px; fill: #fff; }
+    .condition-name {
+      font-family: var(--font-head); font-size: 24px; font-weight: 700;
+      line-height: 32px; color: var(--blue-50);
+    }
+    .condition-desc { font-size: 16px; line-height: 24px; color: var(--grey-100); }
+
+    /* Testimonial card */
+    .testimonial-card {
+      background: var(--blue-900); border: 1px solid var(--inner-border);
+      border-radius: 12px; padding: 24px 23px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .stars { color: #f5a124; font-size: 14px; letter-spacing: 2px; }
+    .testimonial-text {
+      font-size: 16px; line-height: 24px; color: var(--blue-50);
+    }
+    .testimonial-author {
+      font-weight: 500; font-size: 12px; line-height: 18px; color: var(--blue-50);
+    }
+
+    /* Slider nav */
+    .slider-nav {
+      display: flex; gap: 12px; align-items: center; justify-content: center;
+      margin-top: 0;
+    }
+    .slider-btn {
+      width: 31px; height: 31px; border-radius: 15.5px;
+      border: 1px solid #d9d9d9; background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.2s, border-color 0.2s;
+    }
+    .slider-btn:hover, .slider-btn--active { background: var(--blue-500); border-color: var(--blue-500); }
+    .slider-btn svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; }
+    .slider-btn--active svg { stroke: #fff; }
+
+    /* ── CONTACT FORM ── */
+    .form-section {
+      position: relative; padding: 48px 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 24px;
+      overflow: hidden;
+    }
+    .form-section__bg {
+      position: absolute; inset: 0;
+      background: url('https://www.figma.com/api/mcp/asset/45cad120-a3b0-40ff-b19d-e89588634908') center/cover no-repeat;
+    }
+    .form-section__overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.6);
+    }
+    .form-section__content { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .form-title {
+      font-family: var(--font-head); font-size: 36px; font-weight: 800;
+      letter-spacing: -0.72px; line-height: 44px; text-align: center;
+      color: var(--white); max-width: 331px;
+    }
+    .form-sub { font-size: 16px; line-height: 24px; color: #fff; text-align: center; max-width: 335px; }
+    .form { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 345px; }
+    .form-field {
+      background: rgba(0,36,62,0.8); border: 1px solid var(--card-border);
+      border-radius: 8px; padding: 12px;
+      font-family: var(--font-body); font-size: 16px; color: var(--grey-200);
+      width: 100%; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-field:focus { border-color: var(--blue-500); color: #fff; }
+    .form-field::placeholder { color: var(--grey-200); }
+    select.form-field { appearance: none; cursor: pointer; }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '';
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--grey-200);
+      pointer-events: none;
+    }
+    .radio-group {
+      background: rgba(0,36,62,0.8); border: 1px solid var(--card-border);
+      border-radius: 8px; padding: 12px;
+      display: flex; gap: 10px; align-items: center;
+    }
+    .radio-label {
+      font-weight: 600; font-size: 14px; line-height: 20px; color: var(--white);
+      flex: 0 0 160px;
+    }
+    .radio-options { display: flex; flex: 1; justify-content: space-between; }
+    .radio-opt { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+    .radio-opt input[type="radio"] { display: none; }
+    .radio-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid #d6d6d6;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: background 0.15s, border-color 0.15s;
+    }
+    .radio-opt input:checked + .radio-dot {
+      background: var(--blue-500); border-color: var(--blue-500);
+    }
+    .radio-opt input:checked + .radio-dot::after {
+      content: ''; width: 10px; height: 10px; border-radius: 50%; background: #fff;
+    }
+    .radio-text { font-size: 16px; line-height: 24px; color: var(--blue-50); }
+    .consent-row { display: flex; gap: 8px; align-items: flex-start; width: 100%; }
+    .consent-row input[type="checkbox"] { flex-shrink: 0; margin-top: 2px; cursor: pointer; accent-color: var(--blue-500); width: 16px; height: 16px; }
+    .consent-text { font-size: 14px; line-height: 20px; color: var(--blue-50); }
+    .form-actions { display: flex; flex-direction: column; gap: 8px; }
+    .privacy-note { display: flex; gap: 8px; align-items: center; }
+    .privacy-note span { font-size: 12px; line-height: 18px; color: var(--blue-50); }
+    .privacy-note a { color: var(--blue-500); text-decoration: none; }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 346px; }
+    .faq-item {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 8px; overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%; display: flex; gap: 10px; align-items: flex-start;
+      padding: 12px; cursor: pointer;
+      background: none; border: none; text-align: left;
+    }
+    .faq-trigger-text {
+      flex: 1; font-weight: 600; font-size: 16px; line-height: 24px; color: #fff;
+    }
+    .faq-icon {
+      flex-shrink: 0; width: 20px; height: 20px;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s;
+    }
+    .faq-icon svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; }
+    .faq-item[open] .faq-icon { transform: rotate(180deg); }
+    .faq-body {
+      padding: 0 12px 12px;
+      font-size: 15px; line-height: 24px; color: var(--grey-200);
+      display: none;
+    }
+    .faq-item[open] .faq-body { display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue-800);
+      padding: 24px 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    footer img { width: 51px; height: 51px; object-fit: contain; }
+    .footer-disclaimer {
+      font-size: 12px; line-height: 18px; color: rgba(255,255,255,0.5);
+      text-align: center; max-width: 351px;
+    }
+    .footer-bottom {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 12px; line-height: 18px; color: rgba(255,255,255,0.5);
+    }
+    .footer-links { display: flex; gap: 4px; align-items: center; }
+    .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    .footer-links a:hover { color: rgba(255,255,255,0.8); }
+
+    /* Utility */
+    .w-full { width: 100%; }
+    .text-center { text-align: center; }
+    .mt-auto { margin-top: auto; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__wave"></div>
+
+    <div class="hero__content">
+      <nav class="nav">
+        <img class="nav__logo" src="https://www.figma.com/api/mcp/asset/8817e1d2-ffd5-4386-886d-6506a40c6db1" alt="Claim Climbers" />
+        <a href="#contact" class="btn-pill">Get Free Consultation</a>
+      </nav>
+
+      <div class="hero__body">
+        <div>
+          <h1 class="hero__headline">Honest Support for Your VA Claim</h1>
+          <p class="hero__sub">Stop waiting months for a nexus letter that may not even work. We deliver licensed, physician-written nexus letters in 7-10 business days backed by a money-back promise.</p>
+          <ul class="check-list" style="margin-top:20px">
+            <li class="check-item">
+              <span class="check-icon"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>One-on-one help to find your records</span>
+            </li>
+            <li class="check-item">
+              <span class="check-icon"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Full medical record review</span>
+            </li>
+            <li class="check-item">
+              <span class="check-icon"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Money back guarantee</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stats">
+          <p class="stats-label">Trusted by Veterans Nationwide</p>
+          <div class="stats-grid">
+            <div>
+              <div class="stat-num">10,000+</div>
+              <div class="stat-desc">Veterans Served</div>
+            </div>
+            <div>
+              <div class="stat-num">98%</div>
+              <div class="stat-desc">Satisfaction Rate</div>
+            </div>
+            <div>
+              <div class="stat-num">4.9/5.0</div>
+              <div class="stat-desc">Avg. rating</div>
+            </div>
+            <div>
+              <div class="stat-num">500+</div>
+              <div class="stat-desc stat-desc-inline">
+                5-star reviews
+                <img class="star-badge" src="https://www.figma.com/api/mcp/asset/80db38f2-56a6-4db1-8030-7a4f973e7feb" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#why" class="btn-pill btn-pill--outline btn-pill--full" style="font-size:16px;line-height:24px;padding:10px 16px;height:44px;">
+          See Why Veterans Choose Us &nbsp;→
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust logos -->
+  <div class="trust-bar">
+    <img src="https://www.figma.com/api/mcp/asset/b8a53301-0676-4b69-948a-df80f24c9838" alt="Trust badge" style="height:50px" />
+    <img src="https://www.figma.com/api/mcp/asset/204c24d3-ec49-4cbf-b460-1e65b78e2bf2" alt="Trust badge" style="height:36px" />
+    <img src="https://www.figma.com/api/mcp/asset/1c47f3cf-71da-4ed5-be93-ed5c6979a74a" alt="Trust badge" style="height:42px" />
+    <img src="https://www.figma.com/api/mcp/asset/f717e836-e19d-4a69-bff9-615148ba1a65" alt="Trust badge" style="height:40px" />
+    <img src="https://www.figma.com/api/mcp/asset/4fe27b8a-f259-4884-8e6b-38c7bd1cd9da" alt="Trust badge" style="height:39px" />
+  </div>
+
+  <!-- ══════════════ WHY CHOOSE US ══════════════ -->
+  <section id="why" class="section">
+    <h2 class="section-title">Why veterans choose us over the other companies</h2>
+
+    <div class="compare-wrapper">
+      <div class="compare-header">
+        <span class="ours">Claim Climbers</span>
+        <span class="theirs">The other companies</span>
+      </div>
+
+      <div class="compare-row">
+        <div class="compare-row-label">Medical record review</div>
+        <div class="compare-vals">
+          <span class="val-good">$195</span>
+          <span class="val-white">$295+</span>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-row-label">Backpay fee charged</div>
+        <div class="compare-vals">
+          <span class="val-good">Never</span>
+          <span class="val-bad">Up to 33%</span>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-row-label">Large file review</div>
+        <div class="compare-vals">
+          <span class="val-good">Included</span>
+          <span class="val-white">$99 – $300</span>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-row-label">Turnaround time</div>
+        <div class="compare-vals">
+          <span class="val-good">3–5 Business days</span>
+          <span class="val-white">2–3 weeks</span>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-row-label">Expedited processing</div>
+        <div class="compare-vals">
+          <span class="val-good">Included</span>
+          <span class="val-white">$150 – $450</span>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-row-label">Nexus eligibility list</div>
+        <div class="compare-vals" style="width:100%">
+          <span class="icon-circle icon-circle--green">
+            <svg viewBox="0 0 14 11"><path d="M1 5l4 4 8-8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="icon-circle icon-circle--red">
+            <svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-row-label">No connection found</div>
+        <div class="compare-vals" style="width:100%">
+          <span class="val-good" style="font-weight:600;font-size:14px;">Money Back</span>
+          <span class="icon-circle icon-circle--red">
+            <svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="compare-row" style="border-bottom:none">
+        <div class="compare-row-label">Future record reviews</div>
+        <div class="compare-vals">
+          <span class="val-good">Free</span>
+          <span class="val-white">$295+</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#contact" class="btn-pill btn-pill--lg">Get Free Consultation</a>
+  </section>
+
+  <!-- ══════════════ HOW IT WORKS ══════════════ -->
+  <section class="section">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Our simple process is designed to provide clarity, support, and expert guidance every step of the way</p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num-row">
+          <span class="step-num">01</span>
+          <span class="step-name">Free Consultation</span>
+        </div>
+        <p class="step-desc">We start by understanding your conditions and exploring your options free of charge.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num-row">
+          <span class="step-num">02</span>
+          <span class="step-name">Medical Record Review</span>
+        </div>
+        <p class="step-desc">Receive a comprehensive review by our experts, offering clear insights on eligible claims.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num-row">
+          <span class="step-num">03</span>
+          <span class="step-name">Solidify Your Evidence</span>
+        </div>
+        <p class="step-desc">We ensure your conditions are thoroughly documented by medical experts to bolster your claim.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num-row">
+          <span class="step-num">04</span>
+          <span class="step-name">File Your Claim</span>
+        </div>
+        <p class="step-desc">Armed with solid medical evidence, we help you submit a claim that meets VA guidelines.</p>
+      </div>
+    </div>
+
+    <a href="#contact" class="btn-pill btn-pill--lg">Get Free Consultation</a>
+  </section>
+
+  <!-- ══════════════ FEATURES ══════════════ -->
+  <section class="section">
+    <h2 class="section-title">With Claim Climbers, you'll have confidence in your VA benefit claim</h2>
+
+    <div class="features" style="max-width:339px">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 18 18"><path d="M9 2a5 5 0 1 0 0 10A5 5 0 0 0 9 2zm0 12c-3.33 0-6 1.34-6 3h12c0-1.66-2.67-3-6-3z"/></svg>
+        </div>
+        <div class="feature-text">
+          <div class="feature-title">VA-Experienced Physicians</div>
+          <p class="feature-desc">Our network includes licensed physicians who understand VA disability criteria and what makes a strong claim.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" stroke="#fff" stroke-width="2" fill="none"/><path d="M9 5v4l3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="feature-text">
+          <div class="feature-title">Fast Turnaround</div>
+          <p class="feature-desc">Get your Nexus Letter in as little as 7-10 business days. We know your time matters and won't keep you waiting.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 18 18"><path d="M9 1l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="feature-text">
+          <div class="feature-title">Veteran-First Service</div>
+          <p class="feature-desc">Built by people who care about veterans. Clear communication, no confusing jargon, just support.</p>
+        </div>
+      </div>
+      <div class="feature-item" style="border-bottom:none">
+        <div class="feature-icon">
+          <svg viewBox="0 0 18 18"><path d="M3 3h12v10H3zM6 3V1M12 3V1M3 7h12" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="feature-text">
+          <div class="feature-title">Comprehensive Letters</div>
+          <p class="feature-desc">Detailed pathophysiology, specific medical citations, case law precedence, and personalized analysis.</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="#contact" class="btn-pill btn-pill--lg">Get Free Consultation</a>
+  </section>
+
+  <!-- ══════════════ CONDITIONS SLIDER ══════════════ -->
+  <div class="slider-section">
+    <h2 class="slider-title">Common Conditions We Support</h2>
+
+    <div class="slider-viewport" id="conditions-viewport">
+      <div class="slider-track" id="conditions-track">
+
+        <div class="slider-slide">
+          <div class="condition-card">
+            <div class="condition-header">
+              <div class="cond-check">
+                <svg viewBox="0 0 16 12"><path d="M1 6l4 4L15 1" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="condition-name">Sleep Apnea</div>
+            </div>
+            <p class="condition-desc">Secondary to PTSD, mental health conditions, or service-connected injuries.</p>
+          </div>
+        </div>
+
+        <div class="slider-slide">
+          <div class="condition-card">
+            <div class="condition-header">
+              <div class="cond-check">
+                <svg viewBox="0 0 16 12"><path d="M1 6l4 4L15 1" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="condition-name">PTSD</div>
+            </div>
+            <p class="condition-desc">Combat-related trauma, military sexual trauma (MST), or service-related stressors.</p>
+          </div>
+        </div>
+
+        <div class="slider-slide">
+          <div class="condition-card">
+            <div class="condition-header">
+              <div class="cond-check">
+                <svg viewBox="0 0 16 12"><path d="M1 6l4 4L15 1" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="condition-name">Heart Conditions</div>
+            </div>
+            <p class="condition-desc">Hypertension, coronary artery disease, or other cardiovascular conditions. Secondary to stress or other service-connected disabilities.</p>
+          </div>
+        </div>
+
+        <div class="slider-slide">
+          <div class="condition-card">
+            <div class="condition-header">
+              <div class="cond-check">
+                <svg viewBox="0 0 16 12"><path d="M1 6l4 4L15 1" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="condition-name">Musculoskeletal</div>
+            </div>
+            <p class="condition-desc">Back injuries, knee pain, shoulder conditions, or joint problems. Direct service connection or secondary aggravation.</p>
+          </div>
+        </div>
+
+        <div class="slider-slide">
+          <div class="condition-card">
+            <div class="condition-header">
+              <div class="cond-check">
+                <svg viewBox="0 0 16 12"><path d="M1 6l4 4L15 1" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="condition-name">Mental Health</div>
+            </div>
+            <p class="condition-desc">Depression, anxiety, bipolar disorder, or other psychiatric conditions. Service-related or secondary to physical disabilities.</p>
+          </div>
+        </div>
+
+        <div class="slider-slide">
+          <div class="condition-card">
+            <div class="condition-header">
+              <div class="cond-check">
+                <svg viewBox="0 0 16 12"><path d="M1 6l4 4L15 1" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="condition-name">Chronic Pain</div>
+            </div>
+            <p class="condition-desc">Fibromyalgia, migraines, nerve damage, or other chronic pain conditions. Often secondary to other service-connected issues.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="slider-nav" id="conditions-nav">
+      <button class="slider-btn" id="conditions-prev" aria-label="Previous">
+        <svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="slider-btn slider-btn--active" id="conditions-next" aria-label="Next">
+        <svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════ TESTIMONIALS SLIDER ══════════════ -->
+  <div class="slider-section" style="padding:0 0 48px">
+    <h2 class="slider-title">Trusted by Veterans Nationwide</h2>
+
+    <div class="slider-viewport" id="testimonials-viewport">
+      <div class="slider-track" id="testimonials-track">
+
+        <div class="slider-slide">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"I was at 90% and had several complex claims that were denied previous to me contacting "Claim Climbers". Once they got involved they got right to work drafting masterful NEXUS letters in a timely manner. Soon after I received my letter I filed my claim with confidence that I would be awarded a favorable rating. Just under 5 weeks later I received a life changing decision from the VA finding me service connected at 100% P&T. I could not have gotten there without the help of the AWESOME team at 'CLAIM CLIMBERS'."</p>
+            <div class="testimonial-author">Rene L.</div>
+          </div>
+        </div>
+
+        <div class="slider-slide">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"I have been fighting VA claims for almost 2 years, and the turn around point was using Claim Climbers and utilize NEXUS letters attached to my claims. All the letters worked towards specific cases accept for one case where the VA just simply denied 2 times in a row. The case was strong, but the VA does what it does best...deny. Claim Climbers went way and above rewriting a new NEXUS and went out of their way to pull in an Orthopedic doctor to not just build the Orthopedic case, but call the VA out for not following their own rules. This was done without extra cost to me and I am proud to say Claim Climbers is truly out to support us veterans!"</p>
+            <div class="testimonial-author">Brian C.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="slider-nav" id="testimonials-nav">
+      <button class="slider-btn" id="testimonials-prev" aria-label="Previous">
+        <svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="slider-btn slider-btn--active" id="testimonials-next" aria-label="Next">
+        <svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════ CONTACT FORM ══════════════ -->
+  <section id="contact" class="form-section">
+    <div class="form-section__bg"></div>
+    <div class="form-section__overlay"></div>
+
+    <div class="form-section__content">
+      <h2 class="form-title">Strengthen your benefits with Claim Climbers</h2>
+      <p class="form-sub">We help you navigate your medical records with the respect you deserve. Reach out to us today and learn how our experts can help you get the VA rating you rightfully deserve.</p>
+
+      <form class="form" onsubmit="return false;">
+        <input class="form-field" type="text" placeholder="Full Name*" required />
+        <input class="form-field" type="email" placeholder="Email Address*" required />
+        <input class="form-field" type="tel" placeholder="Phone Number*" required />
+
+        <div class="select-wrap">
+          <select class="form-field">
+            <option value="" disabled selected>What are you seeking help with today?</option>
+            <option>Nexus Letter</option>
+            <option>Medical Record Review</option>
+            <option>VA Claim Appeal</option>
+            <option>General Consultation</option>
+          </select>
+        </div>
+
+        <div class="radio-group">
+          <div class="radio-label">Have you served in the US Military?*</div>
+          <div class="radio-options">
+            <label class="radio-opt">
+              <input type="radio" name="military" value="yes" />
+              <span class="radio-dot"></span>
+              <span class="radio-text">Yes</span>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="military" value="no" />
+              <span class="radio-dot"></span>
+              <span class="radio-text">No</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="radio-group">
+          <div class="radio-label">Are you rated 100%?*</div>
+          <div class="radio-options">
+            <label class="radio-opt">
+              <input type="radio" name="rated" value="yes" />
+              <span class="radio-dot"></span>
+              <span class="radio-text">Yes</span>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="rated" value="no" />
+              <span class="radio-dot"></span>
+              <span class="radio-text">No</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="radio-group">
+          <div class="radio-label">Have you ever been denied a VA claim?*</div>
+          <div class="radio-options">
+            <label class="radio-opt">
+              <input type="radio" name="denied" value="yes" />
+              <span class="radio-dot"></span>
+              <span class="radio-text">Yes</span>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="denied" value="no" />
+              <span class="radio-dot"></span>
+              <span class="radio-text">No</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="consent-row">
+          <input type="checkbox" id="consent" required />
+          <label for="consent" class="consent-text">Do you authorize Claim Climbers to contact you via phone, email, and/or SMS regarding your claims, benefits, or Nexus Letter?*</label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-pill btn-pill--lg btn-pill--full">Submit</button>
+          <div class="privacy-note">
+            <input type="checkbox" checked style="accent-color:var(--blue-500);width:16px;height:16px;" />
+            <span>You agree to our <a href="#">privacy policy</a> and <a href="#">terms &amp; conditions</a>.</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════════ FAQ ══════════════ -->
+  <section class="section">
+    <h2 class="section-title">FAQ</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item" id="faq-1">
+        <button class="faq-trigger" onclick="toggleFaq('faq-1')">
+          <span class="faq-trigger-text">How long does the process take?</span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          After uploading your records, our VA experts will review them within 3-5 business days. Following the review, we will send you a nexus eligibility list. Once you approve the conditions you need nexus letters for, they will be delivered to you in 7-10 business days. Fast turnaround with no expediting fee.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-2">
+        <button class="faq-trigger" onclick="toggleFaq('faq-2')">
+          <span class="faq-trigger-text">Do I really need a Nexus Letter?</span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          Not always — but a Nexus Letter can significantly strengthen your VA claim in certain situations, such as seeking benefit increases or linking multiple conditions. It serves as critical evidence to prove the connection between your service and medical condition. A Nexus Letter provides the documented medical link between your condition and your service that VA claims approval requires — presenting the evidence in a way the rater can clearly understand.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-3">
+        <button class="faq-trigger" onclick="toggleFaq('faq-3')">
+          <span class="faq-trigger-text">Who writes your Nexus letters?</span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          Each letter is personalized for your individual needs by a specialist on our team with relevant expertise for your condition. Our providers include Medical Doctors, Psychologists, PA's, Physical Therapists and more. All of our providers are experts in the field and have the certifications and experience required by the VA.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-4">
+        <button class="faq-trigger" onclick="toggleFaq('faq-4')">
+          <span class="faq-trigger-text">Can this help my VA disability claim?</span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          Yes. Claim Climbers specializes in providing Nexus Letters that include the documented medical evidence you need to support a claim or appeal. Their experts only identify claims to write Nexus Letters for that should be service-connected based on VA regulations and their experience — so if they take on your case, it's because they believe there's a legitimate path forward.
+        </div>
+      </div>
+
+      <div class="faq-item" id="faq-5">
+        <button class="faq-trigger" onclick="toggleFaq('faq-5')">
+          <span class="faq-trigger-text">What happens if the VA denies me again?</span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          If the VA disputes your claim, Claim Climbers is ready to guide you through next steps. If needed, they will write a robust Rebuttal Letter contesting the VA's response at no extra cost. If they don't find any service connections during your record review, you receive a full refund. If you get denied after submitting their letter, their support team is standing by to assist.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer>
+    <img src="https://www.figma.com/api/mcp/asset/bd5a4f52-e1a0-4e52-bd54-8ef116e14e88" alt="Claim Climbers" />
+    <p class="footer-disclaimer">
+      Claim Climbers LLC is not a Veterans Service Organization or law office and is not affiliated with the U.S. Department of Veterans Affairs. Claim Climbers does not provide legal or medical advice or assist clients with preparing or filing claims for benefits with the VA. No service can guarantee VA claim approval outcomes.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 Claim Climbers LLC. All Rights Reserved.</span>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <span> • </span>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+  /* ── Generic slider factory ── */
+  function initSlider(trackId, prevId, nextId) {
+    const track = document.getElementById(trackId);
+    const prev  = document.getElementById(prevId);
+    const next  = document.getElementById(nextId);
+    if (!track) return;
+
+    const slides = track.querySelectorAll('.slider-slide');
+    let current = 0;
+    const total = slides.length;
+
+    function go(idx) {
+      current = (idx + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      prev.classList.toggle('slider-btn--active', current > 0);
+      next.classList.toggle('slider-btn--active', current < total - 1);
+    }
+
+    prev.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
+
+    /* Touch / swipe */
+    let startX = 0;
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(dx < 0 ? current + 1 : current - 1);
+    }, { passive: true });
+
+    go(0);
+  }
+
+  initSlider('conditions-track',   'conditions-prev',   'conditions-next');
+  initSlider('testimonials-track', 'testimonials-prev', 'testimonials-next');
+
+  /* ── FAQ accordion ── */
+  function toggleFaq(id) {
+    const item = document.getElementById(id);
+    const isOpen = item.hasAttribute('open');
+    /* close all */
+    document.querySelectorAll('.faq-item[open]').forEach(el => el.removeAttribute('open'));
+    if (!isOpen) item.setAttribute('open', '');
+  }
+</script>
+</body>
+</html>
